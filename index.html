@@ -424,5 +424,7 @@ layout();requestAnimationFrame(loop);
 window.__fz={LEVELS,startLevel,press,step,solids,get dims(){return {W,H,S,VW,gameH,portrait}},get P(){return P},get state(){return state},get L(){return L}};
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
+
+<!--plays--><script>(function(){try{if(window.__paPlaySent||!/^https?:$/.test(location.protocol))return;window.__paPlaySent=1;var p="peters-arcade-3ecb5",k="AIzaSyDF1az3jKEZFcT7FP5j1FzjslDxMGL2VmE",g="fuzzy-road-to-589";fetch("https://firestore.googleapis.com/v1/projects/"+p+"/databases/(default)/documents:commit?key="+k,{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({writes:[{transform:{document:"projects/"+p+"/databases/(default)/documents/plays/"+g,fieldTransforms:[{fieldPath:"count",increment:{integerValue:"1"}},{fieldPath:"lastPlayed",setToServerValue:"REQUEST_TIME"}]}}]})}).catch(function(){})}catch(e){}})();<\/script><!--/plays-->
 </body>
 </html>
